@@ -33,5 +33,45 @@ public class MathController {
 		String number = strNumber.replace(",", ".");
 		return number.matches("[-+]?[0-9]*\\.?[0-9]+");
 	}
+	
+	@RequestMapping("/subtraction/{numberOne}/{numberTwo}")
+	public Double subtraction(@PathVariable("numberOne") String numberOne,@PathVariable("numberTwo") String numberTwo) throws Exception {
+		if(!isNumeric(numberOne) || !isNumeric(numberTwo)) {
+			throw new UnsopportedMathOperationException("Please set a numeric value!");
+		} 
+		return converteToDouble(numberOne) - converteToDouble(numberTwo);
+	}
+	
+	@RequestMapping("/multiplication/{numberOne}/{numberTwo}")
+	public Double multiplication(@PathVariable("numberOne") String numberOne,@PathVariable("numberTwo") String numberTwo) throws Exception {
+		if(!isNumeric(numberOne) || !isNumeric(numberTwo)) {
+			throw new UnsopportedMathOperationException("Please set a numeric value!");
+		} 
+		return converteToDouble(numberOne) * converteToDouble(numberTwo);
+	}
+	
+	@RequestMapping("/division/{numberOne}/{numberTwo}")
+	public Double division(@PathVariable("numberOne") String numberOne,@PathVariable("numberTwo") String numberTwo) throws Exception {
+		if(!isNumeric(numberOne) || !isNumeric(numberTwo)) {
+			throw new UnsopportedMathOperationException("Please set a numeric value!");
+		} 
+		return converteToDouble(numberOne) / converteToDouble(numberTwo);
+	}
+	
+	@RequestMapping("/mean/{numberOne}/{numberTwo}")
+	public Double mean(@PathVariable("numberOne") String numberOne,@PathVariable("numberTwo") String numberTwo) throws Exception {
+		if(!isNumeric(numberOne) || !isNumeric(numberTwo)) {
+			throw new UnsopportedMathOperationException("Please set a numeric value!");
+		} 
+		return (converteToDouble(numberOne) + converteToDouble(numberTwo)) / 2;
+	}
+	
+	@RequestMapping("/squareRoot/{numberOne}")
+	public Double squareRoot(@PathVariable("numberOne") String numberOne) throws Exception {
+		if(!isNumeric(numberOne)) {
+			throw new UnsopportedMathOperationException("Please set a numeric value!");
+		} 
+		return Math.sqrt(converteToDouble(numberOne));
+	}
 
 }
