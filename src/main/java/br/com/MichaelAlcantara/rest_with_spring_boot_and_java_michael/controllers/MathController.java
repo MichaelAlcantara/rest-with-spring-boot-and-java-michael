@@ -4,6 +4,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.exception.UnsopportedMathOperationException;
+
 @RestController
 @RequestMapping("/math")
 public class MathController {
@@ -11,17 +13,17 @@ public class MathController {
 	@RequestMapping("/sum/{numberOne}/{numberTwo}")
 	public Double sum(@PathVariable("numberOne") String numberOne,@PathVariable("numberTwo") String numberTwo) throws Exception {
 		if(!isNumeric(numberOne) || !isNumeric(numberTwo)) {
-			throw new IllegalAccessException();
+			throw new UnsopportedMathOperationException("Please set a numeric value!");
 		} 
 		return converteToDouble(numberOne) + converteToDouble(numberTwo);
 	}
 
 	private Double converteToDouble(String strNumber) throws IllegalAccessException {
 		if(strNumber == null || strNumber.isEmpty()) {
-			throw new IllegalAccessException();
+			throw new UnsopportedMathOperationException("Please set a numeric value!");
 		}
 		String number = strNumber.replace(",", ".");
-		return Double.parseDouble(strNumber);
+		return Double.parseDouble(number);
 	}
 
 	private boolean isNumeric(String strNumber) {
