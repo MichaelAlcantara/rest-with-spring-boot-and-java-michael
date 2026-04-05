@@ -9,8 +9,17 @@ import org.springframework.web.bind.annotation.RestController;
 public class MathController {
 
 	@RequestMapping("/sum/{numberOne}/{numberTwo}")
-	public Double sum(@PathVariable("numberOne") String numberOne,@PathVariable("numberTwo") String numberTwo) {
-		return 1D;
+	public Double sum(@PathVariable("numberOne") String numberOne,@PathVariable("numberTwo") String numberTwo) throws Exception {
+		if(!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new IllegalAccessException();
+		return converteToDouble(numberOne) + converteToDouble(numberTwo);
+	}
+
+	private Double converteToDouble(String numberOne) {
+		return 0D;
+	}
+
+	private boolean isNumeric(String number) {
+		return false;
 	}
 
 }
