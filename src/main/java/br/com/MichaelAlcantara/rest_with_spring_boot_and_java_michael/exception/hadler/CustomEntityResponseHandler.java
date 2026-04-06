@@ -11,7 +11,7 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.exception.ExceprionResponse;
-import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.exception.UnsopportedMathOperationException;
+import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.exception.ResourceNotFoundException;
 
 @RestController
 @ControllerAdvice
@@ -23,7 +23,7 @@ public class CustomEntityResponseHandler extends ResponseEntityExceptionHandler{
 		return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 	
-	@ExceptionHandler(UnsopportedMathOperationException.class)
+	@ExceptionHandler(ResourceNotFoundException.class)
 	public final ResponseEntity<ExceprionResponse> handlerBadRequestExceptions(Exception ex, WebRequest request){
 		ExceprionResponse response = new ExceprionResponse(new Date(), ex.getMessage(), request.getDescription(false));
 		return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
