@@ -31,6 +31,8 @@ public class PersonService {
 	}
 	
 	public List<Person> findAll() {
+		logger.info("Finding all Person!");
+		
 		List<Person> persons = new ArrayList<>(); 
 		
 		for(int i = 0; i < 8; i++) {
@@ -49,6 +51,22 @@ public class PersonService {
 		person.setAddress("São Paulo - São Paulo - Brasil");
 		person.setGender("Male");
 		return person;
+	}
+	
+	public Person create(Person person) {
+		logger.info("Creating one Person!");
+		
+		return person;
+	}
+	
+	public Person update(Person person) {
+		logger.info("Updating one Person!");
+		
+		return person;
+	}
+	
+	public void delete(String id) {
+		logger.info("Delete one Person!");
 	}
 
 }
