@@ -19,7 +19,7 @@ public class ObjectMapper {
 		List<D> destinationObject = new ArrayList<D>();
 
 		for (Object o : origin) {
-			destinationObject.add(mapper.map(origin, destination));
+			destinationObject.add(mapper.map(o, destination));
 		}
 
 		return destinationObject;

@@ -1,7 +1,6 @@
 package br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.controllers;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -13,10 +12,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.model.Person;
+import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.PersonDTO;
 import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.services.PersonService;
 
 @RestController
@@ -27,23 +25,23 @@ public class PersonController {
 	private PersonService service;
 	
 	@GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-	public Person findById(@PathVariable("id") String id) {
+	public PersonDTO findById(@PathVariable("id") String id) {
 		return service.findByid(id);
 	}
 	
 	@GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-	public List<Person> findAll() {
+	public List<PersonDTO> findAll() {
 		return service.findAll();
 	}
 	
 	@PostMapping(produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
-	public Person create(@RequestBody Person person) {
-		return service.create(person);
+	public PersonDTO create(@RequestBody PersonDTO PersonDTO) {
+		return service.create(PersonDTO);
 	}
 	
 	@PutMapping(produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
-	public Person update(@RequestBody Person person) {
-		return service.update(person);
+	public PersonDTO update(@RequestBody PersonDTO PersonDTO) {
+		return service.update(PersonDTO);
 	}
 	
 	@DeleteMapping(value = "/{id}")
