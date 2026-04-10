@@ -14,7 +14,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.PersonDTO;
+import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.v1.PersonDTO;
+import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.v2.PersonDTOV2;
 import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.services.PersonService;
 
 @RestController
@@ -48,6 +49,11 @@ public class PersonController {
 	public ResponseEntity<?> delete(@PathVariable("id") String id) {
 		service.delete(id);
 		return ResponseEntity.noContent().build();
+	}
+	
+	@PostMapping(produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE, name = "/v2")
+	public PersonDTOV2 create(@RequestBody PersonDTOV2 PersonDTO) {
+		return service.createV2(PersonDTO);
 	}
 	
 }

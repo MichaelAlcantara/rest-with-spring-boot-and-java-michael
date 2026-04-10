@@ -1,4 +1,4 @@
-package br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto;
+package br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.v1;
 
 import java.io.Serializable;
 import java.util.Objects;

@@ -3,7 +3,7 @@ package br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.unitetest
 import java.util.ArrayList;
 import java.util.List;
 
-import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.PersonDTO;
+import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.v1.PersonDTO;
 import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.model.Person;
 
 public class MockPerson {

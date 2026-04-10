@@ -7,7 +7,8 @@ import java.util.logging.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.PersonDTO;
+import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.v1.PersonDTO;
+import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.v2.PersonDTOV2;
 import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.exception.ResourceNotFoundException;
 import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.model.Person;
 
@@ -64,6 +65,14 @@ public class PersonService {
 		Person entity = repository.findById(new Long(id)).orElseThrow(() -> new ResourceNotFoundException("No records found for this ID!"));
 		
 		repository.delete(entity);
+	}
+	
+	public PersonDTO createV2(PersonDTOV2 person) {
+		logger.info("Creating one PersonDTO!");
+		
+		var entity = parseObject(person, Person.class);
+		
+		return parseObject(repository.save(entity), PersonDTOV2.class);
 	}
 
 }

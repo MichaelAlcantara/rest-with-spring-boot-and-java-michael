@@ -5,11 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
 
-import  br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.PersonDTO;
 import  br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.unitetests.mapper.mocks.MockPerson;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.v1.PersonDTO;
 import  br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.model.Person;
 
 public class ObjectMapperTests {
