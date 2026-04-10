@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.v1.PersonDTO;
 import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.v2.PersonDTOV2;
 import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.exception.ResourceNotFoundException;
+import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.mapper.custom.PersonMapper;
 import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.model.Person;
 
 import static br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.mapper.ObjectMapper.parseListObjects;
@@ -24,6 +25,9 @@ public class PersonService {
 	
 	@Autowired
 	PersonRepository repository;
+	
+	@Autowired
+	PersonMapper converter;
 	
 	public PersonDTO findByid(String id) {
 		logger.info("Finding one PersonDTODTO!");
@@ -67,12 +71,12 @@ public class PersonService {
 		repository.delete(entity);
 	}
 	
-	public PersonDTO createV2(PersonDTOV2 person) {
+	public PersonDTOV2 createV2(PersonDTOV2 person) {
 		logger.info("Creating one PersonDTO!");
 		
 		var entity = parseObject(person, Person.class);
 		
-		return parseObject(repository.save(entity), PersonDTOV2.class);
+		return converter.converterEntityToDTO(repository.save(entity));
 	}
 
 }
