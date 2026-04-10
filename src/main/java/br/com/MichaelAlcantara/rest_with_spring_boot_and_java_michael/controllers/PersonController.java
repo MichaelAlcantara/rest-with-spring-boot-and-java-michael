@@ -26,7 +26,7 @@ public class PersonController {
 	@Autowired
 	private PersonService service;
 	
-	@GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+	@GetMapping(value = "/{id}", produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_ATOM_XML_VALUE})
 	public PersonDTO findById(@PathVariable("id") String id) {
 		var person = service.findByid(id);
 		person.setBirthDay(new Date());
