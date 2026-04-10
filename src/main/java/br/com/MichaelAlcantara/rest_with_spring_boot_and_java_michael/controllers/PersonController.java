@@ -19,7 +19,7 @@ import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.v
 import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.services.PersonService;
 
 @RestController
-@RequestMapping("/person")
+@RequestMapping("/api/person/v1")
 public class PersonController {
 	
 	@Autowired
