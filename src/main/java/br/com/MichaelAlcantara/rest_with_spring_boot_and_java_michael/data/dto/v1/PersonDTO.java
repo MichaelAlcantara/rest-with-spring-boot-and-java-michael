@@ -3,18 +3,26 @@ package br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.data.dto.
 import java.io.Serializable;
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
+@JsonPropertyOrder({"id", "address", "last_name", "first_name", "gender"})
 public class PersonDTO implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	private Long id;
 
+	@JsonProperty("first_name")
 	private String firstName;
 
+	@JsonProperty("last_name")
 	private String lastName;
 
 	private String address;
 
+	@JsonIgnore //Vai ser ignorado
 	private String gender;
 
 	public PersonDTO() {
