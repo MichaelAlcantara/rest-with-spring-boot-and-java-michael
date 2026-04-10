@@ -4,12 +4,15 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonFilter;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 import br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.serializer.GenderSerializer;
 
 //@JsonPropertyOrder({"id", "address", "last_name", "first_name", "gender"})
+@JsonFilter("PersonFilter")
 public class PersonDTO implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -20,7 +23,11 @@ public class PersonDTO implements Serializable {
 	private String firstName;
 
 	// @JsonProperty("last_name")
+	@JsonInclude(JsonInclude.Include.NON_NULL)
 	private String lastName;
+
+	@JsonInclude(JsonInclude.Include.NON_EMPTY)
+	private String phoneNumber;
 
 	@JsonFormat(pattern = "dd/MM/yyyy")
 	private Date birthDay;
@@ -30,6 +37,8 @@ public class PersonDTO implements Serializable {
 	// @JsonIgnore //Vai ser ignorado
 	@JsonSerialize(using = GenderSerializer.class)
 	private String gender;
+
+	public String sensitiveData;
 
 	public PersonDTO() {
 		super();
@@ -92,9 +101,25 @@ public class PersonDTO implements Serializable {
 		this.birthDay = birthDay;
 	}
 
+	public String getPhoneNumber() {
+		return phoneNumber;
+	}
+
+	public void setPhoneNumber(String phoneNumber) {
+		this.phoneNumber = phoneNumber;
+	}
+
 	@Override
 	public int hashCode() {
-		return Objects.hash(address, birthDay, firstName, gender, id, lastName);
+		return Objects.hash(address, birthDay, firstName, gender, id, lastName, phoneNumber, sensitiveData);
+	}
+
+	public String getSensitiveData() {
+		return sensitiveData;
+	}
+
+	public void setSensitiveData(String sensitiveData) {
+		this.sensitiveData = sensitiveData;
 	}
 
 	@Override
@@ -108,7 +133,8 @@ public class PersonDTO implements Serializable {
 		PersonDTO other = (PersonDTO) obj;
 		return Objects.equals(address, other.address) && Objects.equals(birthDay, other.birthDay)
 				&& Objects.equals(firstName, other.firstName) && Objects.equals(gender, other.gender)
-				&& Objects.equals(id, other.id) && Objects.equals(lastName, other.lastName);
+				&& Objects.equals(id, other.id) && Objects.equals(lastName, other.lastName)
+				&& Objects.equals(phoneNumber, other.phoneNumber) && Objects.equals(sensitiveData, other.sensitiveData);
 	}
 
 }

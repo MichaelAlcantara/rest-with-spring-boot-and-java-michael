@@ -30,6 +30,7 @@ public class PersonController {
 	public PersonDTO findById(@PathVariable("id") String id) {
 		var person = service.findByid(id);
 		person.setBirthDay(new Date());
+		person.setPhoneNumber("+55 01 01234-5678");
 		return person;
 	}
 	
