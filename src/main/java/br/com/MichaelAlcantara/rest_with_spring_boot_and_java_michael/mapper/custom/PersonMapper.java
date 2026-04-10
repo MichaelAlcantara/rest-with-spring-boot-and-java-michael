@@ -13,8 +13,9 @@ public class PersonMapper {
 	public PersonDTOV2 converterEntityToDTO(Person person) {
 		PersonDTOV2 dto = new PersonDTOV2();
 		
+		dto.setId(person.getId());
 		dto.setFirstName(person.getFirstName());
-		dto.setAddress(person.getLastName());
+		dto.setLastName(person.getLastName());
 		dto.setBirthDay(new Date());
 		dto.setAddress(person.getAddress());
 		dto.setGender(person.getGender());

@@ -51,7 +51,7 @@ public class PersonController {
 		return ResponseEntity.noContent().build();
 	}
 	
-	@PostMapping(produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE, name = "/v2")
+	@PostMapping(produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE, value = "/v2")
 	public PersonDTOV2 create(@RequestBody PersonDTOV2 PersonDTO) {
 		return service.createV2(PersonDTO);
 	}
