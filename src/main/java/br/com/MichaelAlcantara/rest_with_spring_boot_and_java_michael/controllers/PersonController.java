@@ -1,5 +1,6 @@
 package br.com.MichaelAlcantara.rest_with_spring_boot_and_java_michael.controllers;
 
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +28,9 @@ public class PersonController {
 	
 	@GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
 	public PersonDTO findById(@PathVariable("id") String id) {
-		return service.findByid(id);
+		var person = service.findByid(id);
+		person.setBirthDay(new Date());
+		return person;
 	}
 	
 	@GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
